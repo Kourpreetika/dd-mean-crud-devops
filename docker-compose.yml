@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: dd-mongo
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_DATABASE=dd_db
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    image: ${DOCKERHUB_USERNAME}/dd-mean-backend:latest
+    container_name: dd-backend
+    restart: unless-stopped
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/dd_db
+      - PORT=8080
+    depends_on:
+      - mongo
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/dd-mean-frontend:latest
+    container_name: dd-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+
+volumes:
+  mongo_data:
+
+
