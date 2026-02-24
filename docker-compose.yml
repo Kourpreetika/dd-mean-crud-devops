@@ -11,7 +11,9 @@ services:
       - mongo_data:/data/db
 
   backend:
-    image: ${DOCKERHUB_USERNAME}/dd-mean-backend:latest
+    build:
+      context: ./backend
+    image: ${DOCKERHUB_USERNAME:-local}/dd-mean-backend:latest
     container_name: dd-backend
     restart: unless-stopped
     environment:
@@ -23,7 +25,9 @@ services:
       - "8080:8080"
 
   frontend:
-    image: ${DOCKERHUB_USERNAME}/dd-mean-frontend:latest
+    build:
+      context: ./frontend
+    image: ${DOCKERHUB_USERNAME:-local}/dd-mean-frontend:latest
     container_name: dd-frontend
     restart: unless-stopped
     depends_on:
@@ -33,5 +37,3 @@ services:
 
 volumes:
   mongo_data:
-
-
